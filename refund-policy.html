@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 </head>
@@ -12,60 +13,76 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 <style>
-  html, body { margin: 0; padding: 0; background: #FFFBF0; }
-  body { font-family: 'Inter', sans-serif; font-weight: 500; color: #1A1A1A; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  :root {
+    color-scheme: light dark;
+    --bg: #FFFBF0; --surface: #FFFFFF; --surface-hi: #FFF5D9; --surface-alt: #FAFAF7;
+    --text: #1A1A1A; --ink: #141414; --muted: #4A4A42; --faint: #A3A3A3; --hover: #555555; --mid: #7A7A7A;
+    --border: rgba(26,26,26,0.10); --header-bg: rgba(255,251,240,0.92); --ok: #2E7D32;
+    --accent: #FFDE59; --accent-hi: #FFD230; --accent-line: #F2C230; --on-accent: #141414;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412; --surface: #1E1E1B; --surface-hi: #2A2615; --surface-alt: #242421;
+      --text: #F2EFE6; --ink: #FAF7EE; --muted: #B9B5A9; --faint: #7C7970; --hover: #D6D1C2; --mid: #8A877F;
+      --border: rgba(255,255,255,0.12); --header-bg: rgba(20,20,18,0.92); --ok: #81C784;
+    }
+    h1 em { background: none !important; color: var(--accent) !important; }
+    img[alt*="Certified"] { background: #FFFBF0; border-radius: 50%; }
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
   * { box-sizing: border-box; }
-  a { color: #141414; text-decoration: none; }
-  a:hover { color: #555555; }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--hover); }
 </style>
 </helmet>
 
-<div style="background: #FFFBF0; color: #1A1A1A; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.65; min-height: 100vh;">
+<div style="background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.65; min-height: 100vh;">
 
-  <header style="padding: 20px 24px; border-bottom: 1px solid rgba(26,26,26,0.10);">
+  <header style="padding: 20px 24px; border-bottom: 1px solid var(--border);">
     <div style="max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
-      <a href="/" aria-label="thehivee home"><img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block;" /></a>
-      <a href="/" style="font-size: 0.9rem; font-weight: 600; color: #141414; white-space: nowrap;" style-hover="color: #555555;">← Back to home</a>
+      <a href="/" aria-label="thehivee home"><picture><source srcset="assets/logo.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block;" /></picture></a>
+      <a href="/" style="font-size: 0.9rem; font-weight: 600; color: var(--ink); white-space: nowrap;" style-hover="color: var(--hover);">← Back to home</a>
     </div>
   </header>
 
   <div style="max-width: 760px; margin: 0 auto; padding: 64px 24px 80px;">
     <h1 style="font-family: 'Sora', sans-serif; font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 8px;">Refund Policy</h1>
-    <p style="color: #4A4A42; font-size: 0.88rem; margin: 0 0 40px;">Last updated: August 2026</p>
+    <p style="color: var(--muted); font-size: 0.88rem; margin: 0 0 40px;">Last updated: August 2026</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">1. Setup Fee ($700)</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">The initial setup fee is non-refundable, except where thehivee fails to launch Client's campaign within 5 business days of receiving all required information and access (see our Launch Guarantee in the Terms and Conditions). In that case, the setup fee will be refunded in full upon request.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">1. Setup Fee ($700)</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">The initial setup fee is non-refundable, except where thehivee fails to launch Client's campaign within 5 business days of receiving all required information and access (see our Launch Guarantee in the Terms and Conditions). In that case, the setup fee will be refunded in full upon request.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">2. Milestone Payment ($1,000)</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">This payment becomes due only once 5 qualified leads have been generated, and is not refundable once due, as it reflects results already delivered.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">2. Milestone Payment ($1,000)</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">This payment becomes due only once 5 qualified leads have been generated, and is not refundable once due, as it reflects results already delivered.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">3. Monthly Management Fee ($2,700/month)</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Our monthly management fee is not covered by a cash-back refund policy. Instead, Client's risk is protected through our Qualified Lead Guarantee: no monthly management fee is charged until 5 qualified leads have been achieved (at a minimum $2,000/month ad spend), however long that takes.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">3. Monthly Management Fee ($2,700/month)</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Our monthly management fee is not covered by a cash-back refund policy. Instead, Client's risk is protected through our Qualified Lead Guarantee: no monthly management fee is charged until 5 qualified leads have been achieved (at a minimum $2,000/month ad spend), however long that takes.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">4. Advertising Spend</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Advertising spend is billed directly by Google to the Client and is not paid to or refundable by thehivee. Any concerns about Google Ads billing should be directed to Google Ads support.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">4. Advertising Spend</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Advertising spend is billed directly by Google to the Client and is not paid to or refundable by thehivee. Any concerns about Google Ads billing should be directed to Google Ads support.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">5. No Minimum Commitment</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Because there is no minimum contract term, Client may cancel the ongoing monthly engagement at any time with 30 days' written notice, avoiding future charges beyond the notice period. See our <a href="Terms%20and%20Conditions.dc.html" style="color: #141414;">Terms and Conditions</a> for full details.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">5. No Minimum Commitment</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Because there is no minimum contract term, Client may cancel the ongoing monthly engagement at any time with 30 days' written notice, avoiding future charges beyond the notice period. See our <a href="Terms%20and%20Conditions.dc.html" style="color: var(--ink);">Terms and Conditions</a> for full details.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">6. How to Request a Refund</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Where a refund applies under this policy (see Section 1), please contact us at <a href="mailto:enquiry@thehivee.co" style="color: #141414;">enquiry@thehivee.co</a> with your details and the reason for your request. We aim to process valid refund requests within 14 days.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">6. How to Request a Refund</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Where a refund applies under this policy (see Section 1), please contact us at <a href="mailto:enquiry@thehivee.co" style="color: var(--ink);">enquiry@thehivee.co</a> with your details and the reason for your request. We aim to process valid refund requests within 14 days.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">7. Questions</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">For any questions about this Refund Policy, contact <a href="mailto:enquiry@thehivee.co" style="color: #141414;">enquiry@thehivee.co</a>.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">7. Questions</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">For any questions about this Refund Policy, contact <a href="mailto:enquiry@thehivee.co" style="color: var(--ink);">enquiry@thehivee.co</a>.</p>
   </div>
 
-  <footer style="padding: 36px 24px; text-align: center; font-size: 0.85rem; color: #4A4A42; border-top: 1px solid rgba(26,26,26,0.10); display: flex; flex-direction: column; align-items: center; gap: 6px;">
-    <img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block; margin-bottom: 4px;" />
-    <p style="font-weight: 600; color: #141414; margin: 0;"><a href="mailto:enquiry@thehivee.co" style="color: #141414;">enquiry@thehivee.co</a></p>
+  <footer style="padding: 36px 24px; text-align: center; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px;">
+    <picture><source srcset="assets/logo.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block; margin-bottom: 4px;" /></picture>
+    <p style="font-weight: 600; color: var(--ink); margin: 0;"><a href="mailto:enquiry@thehivee.co" style="color: var(--ink);">enquiry@thehivee.co</a></p>
     <p style="margin: 0;">© 2026 by thehivee</p>
     <a href="https://skillshop.credential.net/933c09ab-fd1d-4186-91a7-127a1792485e#acc.QESauNRU" target="_blank" rel="noopener noreferrer" aria-label="View Google Ads Search certification" style="display: inline-block; margin-top: 10px; transition: transform 0.15s ease;" style-hover="transform: scale(1.05);">
       <img src="assets/google-ads-certified.png" alt="Google Ads Search Certified badge" style="height: 78px; width: auto; display: block;" />
     </a>
     <div style="display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 8px; font-size: 0.82rem;">
-      <a href="/privacy-policy" style="color: #4A4A42;" style-hover="color: #141414;">Privacy Policy</a>
-      <a href="/terms-and-conditions" style="color: #4A4A42;" style-hover="color: #141414;">Terms &amp; Conditions</a>
-      <a href="/refund-policy" style="color: #4A4A42;" style-hover="color: #141414;">Refund Policy</a>
+      <a href="/privacy-policy" style="color: var(--muted);" style-hover="color: var(--ink);">Privacy Policy</a>
+      <a href="/terms-and-conditions" style="color: var(--muted);" style-hover="color: var(--ink);">Terms &amp; Conditions</a>
+      <a href="/refund-policy" style="color: var(--muted);" style-hover="color: var(--ink);">Refund Policy</a>
     </div>
   </footer>
 </div>
@@ -77,7 +94,7 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   /* scroll progress bar */
-  #hv-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #FFDE59, #E0A800); z-index: 100; pointer-events: none; }
+  #hv-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), #E0A800); z-index: 100; pointer-events: none; }
 
   /* header reacts to scroll */
   header { transition: box-shadow .3s ease, background .3s ease; }
@@ -95,11 +112,11 @@
 
   /* form fields */
   input { transition: border-color .2s ease, box-shadow .2s ease; }
-  input:focus { outline: none; border-color: #F2C230 !important; box-shadow: 0 0 0 4px rgba(255,222,89,.28); }
+  input:focus { outline: none; border-color: var(--accent-line) !important; box-shadow: 0 0 0 4px rgba(255,222,89,.28); }
 
   /* cards: soft lift shadow on hover */
   [data-hv-card] { transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease; will-change: transform; }
-  [data-hv-card]:hover { box-shadow: 0 18px 40px rgba(26,26,26,.10); }
+  [data-hv-card]:hover { box-shadow: 0 18px 40px var(--border); }
 
   /* animations only once JS is confirmed running, so content never hides if it fails */
   .hv-js .hv-reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--hv-d, 0ms); }

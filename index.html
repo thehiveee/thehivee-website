@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <link rel="icon" href="favicon-32x32.png" type="image/png">
@@ -13,11 +14,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; padding: 0; background: #FFFBF0; }
-  body { font-family: 'Inter', sans-serif; font-weight: 500; color: #1A1A1A; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  :root {
+    color-scheme: light dark;
+    --bg: #FFFBF0; --surface: #FFFFFF; --surface-hi: #FFF5D9; --surface-alt: #FAFAF7;
+    --text: #1A1A1A; --ink: #141414; --muted: #4A4A42; --faint: #A3A3A3; --hover: #555555; --mid: #7A7A7A;
+    --border: rgba(26,26,26,0.10); --header-bg: rgba(255,251,240,0.92); --ok: #2E7D32;
+    --accent: #FFDE59; --accent-hi: #FFD230; --accent-line: #F2C230; --on-accent: #141414;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412; --surface: #1E1E1B; --surface-hi: #2A2615; --surface-alt: #242421;
+      --text: #F2EFE6; --ink: #FAF7EE; --muted: #B9B5A9; --faint: #7C7970; --hover: #D6D1C2; --mid: #8A877F;
+      --border: rgba(255,255,255,0.12); --header-bg: rgba(20,20,18,0.92); --ok: #81C784;
+    }
+    h1 em { background: none !important; color: var(--accent) !important; }
+    img[alt*="Certified"] { background: #FFFBF0; border-radius: 50%; }
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
   * { box-sizing: border-box; }
-  a { color: #141414; text-decoration: none; }
-  a:hover { color: #555555; }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--hover); }
   input, select, button { font-family: inherit; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   @media (max-width: 720px) { [data-price-arrow] { transform: rotate(90deg); } }
@@ -32,151 +49,151 @@
 </style>
 </helmet>
 
-<div style="background: #FFFBF0; color: #1A1A1A; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.55; min-height: 100vh;">
+<div style="background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.55; min-height: 100vh;">
 
-  <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,251,240,0.92); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(26,26,26,0.10);">
+  <header style="position: sticky; top: 0; z-index: 50; background: var(--header-bg); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border);">
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 24px; max-width: 1100px; margin: 0 auto;">
-      <img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block">
-      <a href="#contact" style="background: #FFDE59; color: #141414; padding: 11px 22px; border-radius: 6px; font-weight: 700; font-size: 0.92rem; display: inline-block; transition: background 0.2s ease, transform 0.2s ease; white-space: nowrap;" style-hover="background: #FFD230; color: #141414; transform: scale(1.06);">Claim a Spot</a>
+      <picture><source srcset="assets/logo.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block"></picture>
+      <a href="#contact" style="background: var(--accent); color: var(--on-accent); padding: 11px 22px; border-radius: 6px; font-weight: 700; font-size: 0.92rem; display: inline-block; transition: background 0.2s ease, transform 0.2s ease; white-space: nowrap;" style-hover="background: var(--accent-hi); color: var(--on-accent); transform: scale(1.06);">Claim a Spot</a>
     </div>
   </header>
 
   <section data-screen-label="Hero" style="padding: 88px 24px 72px; text-align: center; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 50 L28 66 L0 50 L0 16 Z' fill='none' stroke='%23E0B020' stroke-opacity='0.14' stroke-width='1.5'/%3E%3C/svg%3E&quot;); background-size: 56px 100px;">
-    <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Only 5 HVAC companies &middot; I run every account myself</div>
-    <h1 style="font-family: 'Sora', sans-serif; font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; line-height: 1.06; max-width: 820px; margin: 0 auto 22px; text-wrap: balance;">More HVAC Calls. <em style="color: #141414; font-style: normal; background: linear-gradient(transparent 58%, #FFDE59 58%, #FFDE59 92%, transparent 92%); padding: 0 4px;">No Management Fee Until You&rsquo;ve Had 5.</em></h1>
-    <p style="max-width: 560px; margin: 0 auto 34px; color: #4A4A42; font-size: 1.08rem; text-wrap: pretty;">I&rsquo;ll build your website and Google Ads campaign and have them live in 5 business days, or your $700 setup fee comes back. After that you pay me nothing more until <strong style="color: #141414;">5 qualified calls or job requests</strong> have come in.</p>
+    <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Only 5 HVAC companies &middot; I run every account myself</div>
+    <h1 style="font-family: 'Sora', sans-serif; font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; line-height: 1.06; max-width: 820px; margin: 0 auto 22px; text-wrap: balance;">More HVAC Calls. <em style="color: var(--ink); font-style: normal; background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); padding: 0 4px;">No Management Fee Until You&rsquo;ve Had 5.</em></h1>
+    <p style="max-width: 560px; margin: 0 auto 34px; color: var(--muted); font-size: 1.08rem; text-wrap: pretty;">I&rsquo;ll build your website and Google Ads campaign and have them live in 5 business days, or your $700 setup fee comes back. After that you pay me nothing more until <strong style="color: var(--ink);">5 qualified calls or job requests</strong> have come in.</p>
     <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-      <a href="#contact" style="background: #FFDE59; color: #141414; padding: 14px 28px; border-radius: 6px; font-weight: 700; font-size: 1rem; display: inline-block; transition: background 0.2s ease, transform 0.2s ease;" style-hover="background: #FFD230; color: #141414; transform: scale(1.06);">Claim 1 of 5 Spots</a>
-      <a href="#how" style="border: 1.5px solid rgba(26,26,26,0.10); color: #1A1A1A; padding: 13px 26px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; display: inline-block; transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;" style-hover="border-color: #F2C230; background: rgba(255,222,89,0.08); color: #1A1A1A; transform: scale(1.06);">See How It Works</a>
+      <a href="#contact" style="background: var(--accent); color: var(--on-accent); padding: 14px 28px; border-radius: 6px; font-weight: 700; font-size: 1rem; display: inline-block; transition: background 0.2s ease, transform 0.2s ease;" style-hover="background: var(--accent-hi); color: var(--on-accent); transform: scale(1.06);">Claim 1 of 5 Spots</a>
+      <a href="#how" style="border: 1.5px solid var(--border); color: var(--text); padding: 13px 26px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; display: inline-block; transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;" style-hover="border-color: var(--accent-line); background: rgba(255,222,89,0.08); color: var(--text); transform: scale(1.06);">See How It Works</a>
     </div>
     <a href="https://skillshop.credential.net/933c09ab-fd1d-4186-91a7-127a1792485e#acc.QESauNRU" target="_blank" rel="noopener noreferrer" aria-label="View Google Ads Search certification" style="display: inline-block; margin-top: 24px; transition: transform 0.15s ease;" style-hover="transform: scale(1.05);">
       <img src="assets/google-ads-certified.png" alt="Google Ads Search Certified badge" style="height: 110px; width: auto; display: block;">
     </a>
   </section>
 
-  <section data-screen-label="Guarantees" data-reveal="1" id="guarantees" style="padding: 44px 24px; border-top: 1px solid rgba(26,26,26,0.10); border-bottom: 1px solid rgba(26,26,26,0.10);">
+  <section data-screen-label="Guarantees" data-reveal="1" id="guarantees" style="padding: 44px 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto;">
       <div style="text-align: center;">
         <div style="font-size: 1.6rem; margin-bottom: 10px;">⚡</div>
         <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 6px;">Live in 5 Business Days</h3>
-        <p style="font-size: 0.86rem; color: #4A4A42; margin: 0;">Or your $700 setup fee is refunded in full.</p>
+        <p style="font-size: 0.86rem; color: var(--muted); margin: 0;">Or your $700 setup fee is refunded in full.</p>
       </div>
       <div style="text-align: center;">
         <div style="font-size: 1.6rem; margin-bottom: 10px;">🔓</div>
         <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 6px;">No Lock-In</h3>
-        <p style="font-size: 0.86rem; color: #4A4A42; margin: 0;">Month to month. Give 30 days&rsquo; notice and you&rsquo;re out.</p>
+        <p style="font-size: 0.86rem; color: var(--muted); margin: 0;">Month to month. Give 30 days&rsquo; notice and you&rsquo;re out.</p>
       </div>
       <div style="text-align: center;">
         <div style="font-size: 1.6rem; margin-bottom: 10px;">🎯</div>
         <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 6px;">No Fee Until 5 Leads</h3>
-        <p style="font-size: 0.86rem; color: #4A4A42; margin: 0;">I don&rsquo;t charge a management fee until you&rsquo;ve had 5 qualified leads, however long that takes.</p>
+        <p style="font-size: 0.86rem; color: var(--muted); margin: 0;">I don&rsquo;t charge a management fee until you&rsquo;ve had 5 qualified leads, however long that takes.</p>
       </div>
       <div style="text-align: center;">
         <div style="font-size: 1.6rem; margin-bottom: 10px;">🔑</div>
         <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 6px;">You Own Everything</h3>
-        <p style="font-size: 0.86rem; color: #4A4A42; margin: 0;">Ad account and website in your name. If you leave, they leave with you.</p>
+        <p style="font-size: 0.86rem; color: var(--muted); margin: 0;">Ad account and website in your name. If you leave, they leave with you.</p>
       </div>
     </div>
   </section>
 
   <section data-screen-label="How it works" data-reveal="1" id="how" style="padding: 84px 24px;">
     <div style="text-align: center; max-width: 600px; margin: 0 auto 52px;">
-      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">The Process</div>
+      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">The Process</div>
       <h2 style="font-family: 'Sora', sans-serif; font-size: 2rem; margin: 0;">Three Steps. You Know Every Cost Up Front.</h2>
     </div>
     <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px;">
-      <div style="background: #FFFFFF; border: 1px solid rgba(26,26,26,0.10); border-radius: 12px; padding: 30px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: #F2C230; background: #FFF5D9;">
-        <div style="font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: #141414; margin-bottom: 14px;">01</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 30px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: var(--accent-line); background: var(--surface-hi);">
+        <div style="font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: var(--ink); margin-bottom: 14px;">01</div>
         <h3 style="font-family: 'Sora', sans-serif; font-size: 1.1rem; margin: 0 0 10px;">I Build It</h3>
-        <p style="font-size: 0.92rem; color: #4A4A42; margin: 0;">Your ads, website and call tracking, set up by me, a Google Ads Search certified specialist. Live within 5 business days of getting your details.</p>
+        <p style="font-size: 0.92rem; color: var(--muted); margin: 0;">Your ads, website and call tracking, set up by me, a Google Ads Search certified specialist. Live within 5 business days of getting your details.</p>
       </div>
-      <div style="background: #FFFFFF; border: 1px solid rgba(26,26,26,0.10); border-radius: 12px; padding: 30px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: #F2C230; background: #FFF5D9;">
-        <div style="font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: #141414; margin-bottom: 14px;">02</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 30px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: var(--accent-line); background: var(--surface-hi);">
+        <div style="font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: var(--ink); margin-bottom: 14px;">02</div>
         <h3 style="font-family: 'Sora', sans-serif; font-size: 1.1rem; margin: 0 0 10px;">Your Phone Rings</h3>
-        <p style="font-size: 0.92rem; color: #4A4A42; margin: 0;">Homeowners searching for AC repair, furnace repair or a new system see your ad. Every call and form is logged, so you can see exactly which ones came from the ads.</p>
+        <p style="font-size: 0.92rem; color: var(--muted); margin: 0;">Homeowners searching for AC repair, furnace repair or a new system see your ad. Every call and form is logged, so you can see exactly which ones came from the ads.</p>
       </div>
-      <div style="background: #FFFFFF; border: 1px solid rgba(26,26,26,0.10); border-radius: 12px; padding: 30px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: #F2C230; background: #FFF5D9;">
-        <div style="font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: #141414; margin-bottom: 14px;">03</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 30px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: var(--accent-line); background: var(--surface-hi);">
+        <div style="font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: var(--ink); margin-bottom: 14px;">03</div>
         <h3 style="font-family: 'Sora', sans-serif; font-size: 1.1rem; margin: 0 0 10px;">You Pay as It Works</h3>
-        <p style="font-size: 0.92rem; color: #4A4A42; margin: 0;">$700 to start. $1,000 once 5 qualified leads have come in. The monthly fee only starts the month after that.</p>
+        <p style="font-size: 0.92rem; color: var(--muted); margin: 0;">$700 to start. $1,000 once 5 qualified leads have come in. The monthly fee only starts the month after that.</p>
       </div>
     </div>
   </section>
 
-  <section data-screen-label="The real problem" data-reveal="1" style="padding: 84px 24px; background: #FFFFFF; border-top: 1px solid rgba(26,26,26,0.10); border-bottom: 1px solid rgba(26,26,26,0.10);">
+  <section data-screen-label="The real problem" data-reveal="1" style="padding: 84px 24px; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div style="max-width: 720px; margin: 0 auto; text-align: center;">
-      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">The Real Problem</div>
+      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">The Real Problem</div>
       <h2 style="font-family: 'Sora', sans-serif; font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 26px; text-wrap: balance;">You&rsquo;re Paying for Ads. Can You Name the Jobs They Brought In?</h2>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">The report shows up every month. Clicks, impressions, a line going up. Then you look at the schedule and try to work out which of those jobs came from the ads. Usually nobody can tell you.</p>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">That&rsquo;s because getting a job from an ad takes four things, and most of the attention goes to one. The ad brings in the right homeowner. The website turns the click into a call. The tracking shows which calls were real. The offer gets the yes.</p>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">Break any one of them and you&rsquo;re paying for clicks that never ring. A slow site loses the homeowner. No tracking and you can&rsquo;t tell a customer from a spam call. A weak offer and they phone the next company on the list.</p>
-      <p style="color: #141414; text-decoration: underline; text-decoration-color: #FFDE59; text-decoration-thickness: 5px; text-underline-offset: 5px; font-weight: 700; font-size: 1.05rem; margin: 26px 0 0; text-wrap: pretty;">So I build and run all four for every client. Myself.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">The report shows up every month. Clicks, impressions, a line going up. Then you look at the schedule and try to work out which of those jobs came from the ads. Usually nobody can tell you.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">That&rsquo;s because getting a job from an ad takes four things, and most of the attention goes to one. The ad brings in the right homeowner. The website turns the click into a call. The tracking shows which calls were real. The offer gets the yes.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">Break any one of them and you&rsquo;re paying for clicks that never ring. A slow site loses the homeowner. No tracking and you can&rsquo;t tell a customer from a spam call. A weak offer and they phone the next company on the list.</p>
+      <p style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 5px; text-underline-offset: 5px; font-weight: 700; font-size: 1.05rem; margin: 26px 0 0; text-wrap: pretty;">So I build and run all four for every client. Myself.</p>
     </div>
   </section>
 
   <section data-screen-label="What's included" data-reveal="1" style="padding: 64px 24px; max-width: 1100px; margin: 0 auto;">
     <div style="text-align: center; max-width: 600px; margin: 0 auto 52px;">
-      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">What's Included</div>
+      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">What's Included</div>
       <h2 style="font-family: 'Sora', sans-serif; font-size: 2rem; margin: 0;">Everything It Takes to Turn a Search Into a Call</h2>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
-      <div style="padding: 24px; border-radius: 10px; border: 1px solid rgba(26,26,26,0.10); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: #F2C230; background: #FFFFFF;">
-        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: #141414;">Google Search Ads</h3>
-        <p style="font-size: 0.88rem; color: #4A4A42; margin: 0;">Built around the jobs you want most and the towns you actually drive to, then adjusted as the calls come in.</p>
+      <div style="padding: 24px; border-radius: 10px; border: 1px solid var(--border); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: var(--accent-line); background: var(--surface);">
+        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: var(--ink);">Google Search Ads</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin: 0;">Built around the jobs you want most and the towns you actually drive to, then adjusted as the calls come in.</p>
       </div>
-      <div style="padding: 24px; border-radius: 10px; border: 1px solid rgba(26,26,26,0.10); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: #F2C230; background: #FFFFFF;">
-        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: #141414;">Custom Website</h3>
-        <p style="font-size: 0.88rem; color: #4A4A42; margin: 0;">A site with one job: get the homeowner to pick up the phone. Yours to keep.</p>
+      <div style="padding: 24px; border-radius: 10px; border: 1px solid var(--border); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: var(--accent-line); background: var(--surface);">
+        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: var(--ink);">Custom Website</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin: 0;">A site with one job: get the homeowner to pick up the phone. Yours to keep.</p>
       </div>
-      <div style="padding: 24px; border-radius: 10px; border: 1px solid rgba(26,26,26,0.10); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: #F2C230; background: #FFFFFF;">
-        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: #141414;">Call &amp; Form Tracking</h3>
-        <p style="font-size: 0.88rem; color: #4A4A42; margin: 0;">Every lead logged with where it came from, so you know which ones were real customers.</p>
+      <div style="padding: 24px; border-radius: 10px; border: 1px solid var(--border); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: var(--accent-line); background: var(--surface);">
+        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: var(--ink);">Call &amp; Form Tracking</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin: 0;">Every lead logged with where it came from, so you know which ones were real customers.</p>
       </div>
-      <div style="padding: 24px; border-radius: 10px; border: 1px solid rgba(26,26,26,0.10); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: #F2C230; background: #FFFFFF;">
-        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: #141414;">Live Reporting</h3>
-        <p style="font-size: 0.88rem; color: #4A4A42; margin: 0;">A dashboard you can open any time. No waiting for a PDF at the end of the month.</p>
+      <div style="padding: 24px; border-radius: 10px; border: 1px solid var(--border); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: var(--accent-line); background: var(--surface);">
+        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: var(--ink);">Live Reporting</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin: 0;">A dashboard you can open any time. No waiting for a PDF at the end of the month.</p>
       </div>
-      <div style="padding: 24px; border-radius: 10px; border: 1px solid rgba(26,26,26,0.10); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: #F2C230; background: #FFFFFF;">
-        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: #141414;">Offer Review</h3>
-        <p style="font-size: 0.88rem; color: #4A4A42; margin: 0;">If calls are coming in but jobs aren&rsquo;t, I&rsquo;ll go through your pricing, guarantees and promotions with you.</p>
+      <div style="padding: 24px; border-radius: 10px; border: 1px solid var(--border); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.04); border-color: var(--accent-line); background: var(--surface);">
+        <h3 style="font-family: 'Sora', sans-serif; font-size: 1rem; margin: 0 0 8px; color: var(--ink);">Offer Review</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin: 0;">If calls are coming in but jobs aren&rsquo;t, I&rsquo;ll go through your pricing, guarantees and promotions with you.</p>
       </div>
     </div>
   </section>
 
   <section data-screen-label="Comparison" data-reveal="1" style="padding: 84px 24px; max-width: 1100px; margin: 0 auto;">
     <div style="text-align: center; max-width: 600px; margin: 0 auto 52px;">
-      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Why thehivee</div>
+      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Why thehivee</div>
       <h2 style="font-family: 'Sora', sans-serif; font-size: 2rem; margin: 0;">What You Get Elsewhere vs. What You Get Here</h2>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto;">
-      <div style="border-radius: 14px; padding: 30px 26px; background: #FFFFFF; border: 1px solid rgba(26,26,26,0.10); opacity: 0.75; transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.03); opacity: 0.95; border-color: #7A7A7A; background: #FAFAF7;">
-        <div style="font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 22px; color: #4A4A42;">Many Agencies</div>
+      <div style="border-radius: 14px; padding: 30px 26px; background: var(--surface); border: 1px solid var(--border); opacity: 0.75; transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.03); opacity: 0.95; border-color: var(--mid); background: var(--surface-alt);">
+        <div style="font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 22px; color: var(--muted);">Many Agencies</div>
         <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> You get handed to an account manager</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> Website quoted as a separate project</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> Call and form tracking billed as an extra</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> A monthly PDF full of clicks</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> 6&ndash;12 month contract</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> Weeks of setup before an ad goes live</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> Full monthly fee from month one</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> The agency holds your ad account</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> Small accounts get the junior team</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; color: #4A4A42;"><span style="flex-shrink: 0; font-weight: 700; color: #A3A3A3;">✕</span> Keep running ads even when the offer isn&rsquo;t converting</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> You get handed to an account manager</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> Website quoted as a separate project</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> Call and form tracking billed as an extra</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> A monthly PDF full of clicks</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> 6&ndash;12 month contract</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> Weeks of setup before an ad goes live</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> Full monthly fee from month one</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> The agency holds your ad account</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> Small accounts get the junior team</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; color: var(--muted);"><span style="flex-shrink: 0; font-weight: 700; color: var(--faint);">✕</span> Keep running ads even when the offer isn&rsquo;t converting</li>
         </ul>
       </div>
-      <div style="border-radius: 14px; padding: 30px 26px; background: #FFFFFF; border: 1.5px solid #F2C230; box-shadow: 0 0 0 1px rgba(255,222,89,0.15), 0 12px 32px rgba(26,26,26,0.08); transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.03); background: #FFF5D9; box-shadow: 0 0 0 1px rgba(255,222,89,0.3), 0 16px 40px rgba(26,26,26,0.12);">
-        <div style="font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 22px; color: #141414;">thehivee</div>
+      <div style="border-radius: 14px; padding: 30px 26px; background: var(--surface); border: 1.5px solid var(--accent-line); box-shadow: 0 0 0 1px rgba(255,222,89,0.15), 0 12px 32px rgba(26,26,26,0.08); transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.03); background: var(--surface-hi); box-shadow: 0 0 0 1px rgba(255,222,89,0.3), 0 16px 40px rgba(26,26,26,0.12);">
+        <div style="font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 22px; color: var(--ink);">thehivee</div>
         <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> You deal with me, the person running your ads</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> Custom website included</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> Call and form tracking included</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> A live dashboard of real calls</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> Month to month, 30 days&rsquo; notice</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> Live in 5 business days, or your setup fee back</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> No monthly fee until 5 qualified leads</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> Ad account in your name, always</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid rgba(26,26,26,0.10); color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> Google Ads Search certified, on every account</li>
-          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; color: #1A1A1A;"><span style="flex-shrink: 0; font-weight: 700; color: #141414;">✓</span> I&rsquo;ll review your offer if calls aren&rsquo;t turning into jobs</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> You deal with me, the person running your ads</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> Custom website included</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> Call and form tracking included</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> A live dashboard of real calls</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> Month to month, 30 days&rsquo; notice</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> Live in 5 business days, or your setup fee back</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> No monthly fee until 5 qualified leads</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> Ad account in your name, always</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> Google Ads Search certified, on every account</li>
+          <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; padding: 11px 0; color: var(--text);"><span style="flex-shrink: 0; font-weight: 700; color: var(--ink);">✓</span> I&rsquo;ll review your offer if calls aren&rsquo;t turning into jobs</li>
         </ul>
       </div>
     </div>
@@ -184,80 +201,80 @@
 
   <section data-screen-label="Why it matters" data-reveal="1" style="padding: 84px 24px; max-width: 1100px; margin: 0 auto;">
     <div style="max-width: 720px; margin: 0 auto; text-align: center;">
-      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Why It Matters</div>
+      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Why It Matters</div>
       <h2 style="font-family: 'Sora', sans-serif; font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 26px; text-wrap: balance;">A Lead Isn&rsquo;t the Finish Line. A Booked Job Is.</h2>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">An agency can hit every lead number in the report while your calendar stays half empty. On paper, they did their job. Whether you made any money is left to you.</p>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">I don&rsquo;t count that as a win. If the phone&rsquo;s ringing and the bookings aren&rsquo;t following, I&rsquo;ll look at what the homeowner hears when they call: your price, your guarantee, your promotion. Whatever is losing you the job.</p>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;"><strong style="color: #1A1A1A;">I can&rsquo;t answer the phone or close the job for you. That part is your team&rsquo;s.</strong> My job is to make sure the right homeowner calls, and that you have an offer worth saying yes to when they do.</p>
-      <p style="color: #141414; text-decoration: underline; text-decoration-color: #FFDE59; text-decoration-thickness: 5px; text-underline-offset: 5px; font-weight: 700; font-size: 1.05rem; margin: 26px 0 0; text-wrap: pretty;">Clicks don&rsquo;t pay your techs. Booked jobs do. That&rsquo;s the number I&rsquo;m working for.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">An agency can hit every lead number in the report while your calendar stays half empty. On paper, they did their job. Whether you made any money is left to you.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">I don&rsquo;t count that as a win. If the phone&rsquo;s ringing and the bookings aren&rsquo;t following, I&rsquo;ll look at what the homeowner hears when they call: your price, your guarantee, your promotion. Whatever is losing you the job.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;"><strong style="color: var(--text);">I can&rsquo;t answer the phone or close the job for you. That part is your team&rsquo;s.</strong> My job is to make sure the right homeowner calls, and that you have an offer worth saying yes to when they do.</p>
+      <p style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 5px; text-underline-offset: 5px; font-weight: 700; font-size: 1.05rem; margin: 26px 0 0; text-wrap: pretty;">Clicks don&rsquo;t pay your techs. Booked jobs do. That&rsquo;s the number I&rsquo;m working for.</p>
     </div>
   </section>
 
   <section data-screen-label="Pricing" data-reveal="1" id="pricing" style="padding: 84px 24px; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 50 L28 66 L0 50 L0 16 Z' fill='none' stroke='%23E0B020' stroke-opacity='0.14' stroke-width='1.5'/%3E%3C/svg%3E&quot;); background-size: 56px 100px;">
     <div style="text-align: center; max-width: 600px; margin: 0 auto 52px;">
-      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Pricing</div>
+      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Pricing</div>
       <h2 style="font-family: 'Sora', sans-serif; font-size: 2rem; margin: 0;">Three Payments. You Know All of Them Now.</h2>
     </div>
     <div style="display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; max-width: 900px; margin: 0 auto 20px;">
-      <div style="background: #FFFFFF; border: 1px solid rgba(26,26,26,0.10); border-radius: 12px; padding: 26px 22px; text-align: center; flex: 1; min-width: 200px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.05); border-color: #F2C230; background: #FFF5D9;">
-        <div style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; color: #141414; margin-bottom: 6px;">$700</div>
-        <p style="font-size: 0.85rem; color: #4A4A42; margin: 0;">Setup. Refunded in full if you&rsquo;re not live in 5 business days</p>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px 22px; text-align: center; flex: 1; min-width: 200px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.05); border-color: var(--accent-line); background: var(--surface-hi);">
+        <div style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--ink); margin-bottom: 6px;">$700</div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin: 0;">Setup. Refunded in full if you&rsquo;re not live in 5 business days</p>
       </div>
-      <div data-price-arrow="1" style="font-size: 1.4rem; color: #141414; line-height: 1;">→</div>
-      <div style="background: #FFFFFF; border: 1px solid rgba(26,26,26,0.10); border-radius: 12px; padding: 26px 22px; text-align: center; flex: 1; min-width: 200px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.05); border-color: #F2C230; background: #FFF5D9;">
-        <div style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; color: #141414; margin-bottom: 6px;">$1,000</div>
-        <p style="font-size: 0.85rem; color: #4A4A42; margin: 0;">Only once 5 qualified leads have come in</p>
+      <div data-price-arrow="1" style="font-size: 1.4rem; color: var(--ink); line-height: 1;">→</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px 22px; text-align: center; flex: 1; min-width: 200px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.05); border-color: var(--accent-line); background: var(--surface-hi);">
+        <div style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--ink); margin-bottom: 6px;">$1,000</div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin: 0;">Only once 5 qualified leads have come in</p>
       </div>
-      <div data-price-arrow="1" style="font-size: 1.4rem; color: #141414; line-height: 1;">→</div>
-      <div style="background: #FFFFFF; border: 1px solid rgba(26,26,26,0.10); border-radius: 12px; padding: 26px 22px; text-align: center; flex: 1; min-width: 200px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.05); border-color: #F2C230; background: #FFF5D9;">
-        <div style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; color: #141414; margin-bottom: 6px;">$2,700/mo</div>
-        <p style="font-size: 0.85rem; color: #4A4A42; margin: 0;">Starts the month after. Cancel with 30 days&rsquo; notice</p>
+      <div data-price-arrow="1" style="font-size: 1.4rem; color: var(--ink); line-height: 1;">→</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px 22px; text-align: center; flex: 1; min-width: 200px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" style-hover="transform: scale(1.05); border-color: var(--accent-line); background: var(--surface-hi);">
+        <div style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--ink); margin-bottom: 6px;">$2,700/mo</div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin: 0;">Starts the month after. Cancel with 30 days&rsquo; notice</p>
       </div>
     </div>
-    <p style="text-align: center; font-size: 0.85rem; color: #4A4A42; max-width: 560px; margin: 24px auto 0; text-wrap: pretty;">You pay Google for your ads directly. I never mark it up or handle it. The 5-lead guarantee needs at least $2,000 a month in ad spend.</p>
-    <p style="text-align: center; font-size: 0.85rem; color: #4A4A42; max-width: 560px; margin: 12px auto 0; text-wrap: pretty;"><strong style="color: #1A1A1A;">What counts as a qualified lead:</strong> a call of 60 seconds or more that isn&rsquo;t spam, a repeat caller within 7 days or an existing customer. Or a form with a real name, phone number and the job they need done.</p>
+    <p style="text-align: center; font-size: 0.85rem; color: var(--muted); max-width: 560px; margin: 24px auto 0; text-wrap: pretty;">You pay Google for your ads directly. I never mark it up or handle it. The 5-lead guarantee needs at least $2,000 a month in ad spend.</p>
+    <p style="text-align: center; font-size: 0.85rem; color: var(--muted); max-width: 560px; margin: 12px auto 0; text-wrap: pretty;"><strong style="color: var(--text);">What counts as a qualified lead:</strong> a call of 60 seconds or more that isn&rsquo;t spam, a repeat caller within 7 days or an existing customer. Or a form with a real name, phone number and the job they need done.</p>
   </section>
 
-  <section data-screen-label="Why only 5" data-reveal="1" style="padding: 84px 24px; background: #FFFFFF; border-top: 1px solid rgba(26,26,26,0.10);">
+  <section data-screen-label="Why only 5" data-reveal="1" style="padding: 84px 24px; background: var(--surface); border-top: 1px solid var(--border);">
     <div style="max-width: 720px; margin: 0 auto; text-align: center;">
-      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Why Only 5</div>
+      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Why Only 5</div>
       <h2 style="font-family: 'Sora', sans-serif; font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 26px; text-wrap: balance;">Because I Run Every Account Myself</h2>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">I&rsquo;m Jemima. I build your ads, your website and your tracking, and I&rsquo;m the one watching the account after it goes live. No account managers. No hand-offs to a junior team.</p>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">Doing it properly means a limit. Five HVAC companies is how many I can run the way they should be run. When the five are taken, the next company waits for a space.</p>
-      <p style="color: #141414; text-decoration: underline; text-decoration-color: #FFDE59; text-decoration-thickness: 5px; text-underline-offset: 5px; font-weight: 700; font-size: 1.05rem; margin: 26px 0 0; text-wrap: pretty;">If you want one of the five, tell me about your business below.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">I&rsquo;m Jemima. I build your ads, your website and your tracking, and I&rsquo;m the one watching the account after it goes live. No account managers. No hand-offs to a junior team.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0 0 18px; text-wrap: pretty;">Doing it properly means a limit. Five HVAC companies is how many I can run the way they should be run. When the five are taken, the next company waits for a space.</p>
+      <p style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 5px; text-underline-offset: 5px; font-weight: 700; font-size: 1.05rem; margin: 26px 0 0; text-wrap: pretty;">If you want one of the five, tell me about your business below.</p>
     </div>
   </section>
 
-  <section data-screen-label="Contact" data-reveal="1" id="contact" style="padding: 84px 24px; border-top: 1px solid rgba(26,26,26,0.10); max-width: 1100px; margin: 0 auto;">
+  <section data-screen-label="Contact" data-reveal="1" id="contact" style="padding: 84px 24px; border-top: 1px solid var(--border); max-width: 1100px; margin: 0 auto;">
     <div style="text-align: center; max-width: 600px; margin: 0 auto 52px;">
-      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; background: #FFDE59; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Claim Your Spot</div>
+      <div style="font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; font-weight: 700;">Claim Your Spot</div>
       <h2 style="font-family: 'Sora', sans-serif; font-size: 2rem; margin: 0 0 14px;">Claim 1 of 5 Spots</h2>
-      <p style="color: #4A4A42; font-size: 1.02rem; margin: 0; text-wrap: pretty;">Tell me about your business. I&rsquo;ll get back to you to book a short call and check we&rsquo;re a good fit.</p>
+      <p style="color: var(--muted); font-size: 1.02rem; margin: 0; text-wrap: pretty;">Tell me about your business. I&rsquo;ll get back to you to book a short call and check we&rsquo;re a good fit.</p>
     </div>
-  <div style="max-width: 540px; margin: 0 auto; background: #FFFFFF; border: 1px solid rgba(26,26,26,0.10); border-radius: 14px; padding: 38px;">
+  <div style="max-width: 540px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 38px;">
   <form id="contactForm" style="display: flex; flex-direction: column; gap: 16px;">
     <div>
-      <label for="name" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #1A1A1A;">Your Name</label>
-      <input type="text" id="name" name="name" required style="width: 100%; padding: 12px 13px; border: 1px solid rgba(26,26,26,0.10); border-radius: 6px; background: #FFFBF0; color: #1A1A1A; font-size: 0.95rem;">
+      <label for="name" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text);">Your Name</label>
+      <input type="text" id="name" name="name" required style="width: 100%; padding: 12px 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
     </div>
     <div>
-      <label for="business" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #1A1A1A;">Business Name</label>
-      <input type="text" id="business" name="business" required style="width: 100%; padding: 12px 13px; border: 1px solid rgba(26,26,26,0.10); border-radius: 6px; background: #FFFBF0; color: #1A1A1A; font-size: 0.95rem;">
+      <label for="business" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text);">Business Name</label>
+      <input type="text" id="business" name="business" required style="width: 100%; padding: 12px 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
     </div>
     <div>
-      <label for="phone" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #1A1A1A;">Phone</label>
-      <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 12px 13px; border: 1px solid rgba(26,26,26,0.10); border-radius: 6px; background: #FFFBF0; color: #1A1A1A; font-size: 0.95rem;">
+      <label for="phone" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text);">Phone</label>
+      <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 12px 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
     </div>
     <div>
-      <label for="email" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #1A1A1A;">Email</label>
-      <input type="email" id="email" name="email" required style="width: 100%; padding: 12px 13px; border: 1px solid rgba(26,26,26,0.10); border-radius: 6px; background: #FFFBF0; color: #1A1A1A; font-size: 0.95rem;">
+      <label for="email" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text);">Email</label>
+      <input type="email" id="email" name="email" required style="width: 100%; padding: 12px 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
     </div>
     <div>
-      <label for="city" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #1A1A1A;">City</label>
-      <input type="text" id="city" name="city" required style="width: 100%; padding: 12px 13px; border: 1px solid rgba(26,26,26,0.10); border-radius: 6px; background: #FFFBF0; color: #1A1A1A; font-size: 0.95rem;">
+      <label for="city" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text);">City</label>
+      <input type="text" id="city" name="city" required style="width: 100%; padding: 12px 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
     </div>
-    <button type="submit" style="width: 100%; background: #FFDE59; color: #141414; border: none; padding: 15px; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer;">Claim My Spot</button>
-    <div id="confirmMsg" style="display:none; background: rgba(76,175,80,0.12); border: 1px solid rgba(76,175,80,0.35); color: #2E7D32; padding: 14px 16px; border-radius: 8px; font-size: 0.9rem;">✅ Got it. I&rsquo;ll be in touch to book your call.</div>
+    <button type="submit" style="width: 100%; background: var(--accent); color: var(--on-accent); border: none; padding: 15px; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer;">Claim My Spot</button>
+    <div id="confirmMsg" style="display:none; background: rgba(76,175,80,0.12); border: 1px solid rgba(76,175,80,0.35); color: var(--ok); padding: 14px 16px; border-radius: 8px; font-size: 0.9rem;">✅ Got it. I&rsquo;ll be in touch to book your call.</div>
   </form>
 </div>
 
@@ -292,17 +309,17 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
     </div>
   </section>
 
-  <footer style="padding: 36px 24px; text-align: center; font-size: 0.85rem; color: #4A4A42; border-top: 1px solid rgba(26,26,26,0.10); display: flex; flex-direction: column; align-items: center; gap: 6px;">
-    <img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block; margin-bottom: 4px">
-    <p style="font-weight: 600; color: #141414; margin: 0;"><a href="mailto:enquiry@thehivee.co" style="color: #141414;">enquiry@thehivee.co</a></p>
+  <footer style="padding: 36px 24px; text-align: center; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px;">
+    <picture><source srcset="assets/logo.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block; margin-bottom: 4px"></picture>
+    <p style="font-weight: 600; color: var(--ink); margin: 0;"><a href="mailto:enquiry@thehivee.co" style="color: var(--ink);">enquiry@thehivee.co</a></p>
     <p style="margin: 0;">© 2026 by thehivee</p>
     <a href="https://skillshop.credential.net/933c09ab-fd1d-4186-91a7-127a1792485e#acc.QESauNRU" target="_blank" rel="noopener noreferrer" aria-label="View Google Ads Search certification" style="display: inline-block; margin-top: 10px; transition: transform 0.15s ease;" style-hover="transform: scale(1.05);">
       <img src="assets/google-ads-certified.png" alt="Google Ads Search Certified badge" style="height: 78px; width: auto; display: block;">
     </a>
     <div style="display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 8px; font-size: 0.82rem;">
-      <a href="/privacy-policy" style="color: #4A4A42;" style-hover="color: #141414;">Privacy Policy</a>
-      <a href="/terms-and-conditions" style="color: #4A4A42;" style-hover="color: #141414;">Terms &amp; Conditions</a>
-      <a href="/refund-policy" style="color: #4A4A42;" style-hover="color: #141414;">Refund Policy</a>
+      <a href="/privacy-policy" style="color: var(--muted);" style-hover="color: var(--ink);">Privacy Policy</a>
+      <a href="/terms-and-conditions" style="color: var(--muted);" style-hover="color: var(--ink);">Terms &amp; Conditions</a>
+      <a href="/refund-policy" style="color: var(--muted);" style-hover="color: var(--ink);">Refund Policy</a>
     </div>
   </footer>
 </div>
@@ -331,7 +348,7 @@ class Component extends DCLogic {
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   /* scroll progress bar */
-  #hv-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #FFDE59, #E0A800); z-index: 100; pointer-events: none; }
+  #hv-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), #E0A800); z-index: 100; pointer-events: none; }
 
   /* header reacts to scroll */
   header { transition: box-shadow .3s ease, background .3s ease; }
@@ -349,11 +366,11 @@ class Component extends DCLogic {
 
   /* form fields */
   input { transition: border-color .2s ease, box-shadow .2s ease; }
-  input:focus { outline: none; border-color: #F2C230 !important; box-shadow: 0 0 0 4px rgba(255,222,89,.28); }
+  input:focus { outline: none; border-color: var(--accent-line) !important; box-shadow: 0 0 0 4px rgba(255,222,89,.28); }
 
   /* cards: soft lift shadow on hover */
   [data-hv-card] { transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease; will-change: transform; }
-  [data-hv-card]:hover { box-shadow: 0 18px 40px rgba(26,26,26,.10); }
+  [data-hv-card]:hover { box-shadow: 0 18px 40px var(--border); }
 
   /* animations only once JS is confirmed running, so content never hides if it fails */
   .hv-js .hv-reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--hv-d, 0ms); }

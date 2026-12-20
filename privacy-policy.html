@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 </head>
@@ -12,87 +13,103 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 <style>
-  html, body { margin: 0; padding: 0; background: #FFFBF0; }
-  body { font-family: 'Inter', sans-serif; font-weight: 500; color: #1A1A1A; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  :root {
+    color-scheme: light dark;
+    --bg: #FFFBF0; --surface: #FFFFFF; --surface-hi: #FFF5D9; --surface-alt: #FAFAF7;
+    --text: #1A1A1A; --ink: #141414; --muted: #4A4A42; --faint: #A3A3A3; --hover: #555555; --mid: #7A7A7A;
+    --border: rgba(26,26,26,0.10); --header-bg: rgba(255,251,240,0.92); --ok: #2E7D32;
+    --accent: #FFDE59; --accent-hi: #FFD230; --accent-line: #F2C230; --on-accent: #141414;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412; --surface: #1E1E1B; --surface-hi: #2A2615; --surface-alt: #242421;
+      --text: #F2EFE6; --ink: #FAF7EE; --muted: #B9B5A9; --faint: #7C7970; --hover: #D6D1C2; --mid: #8A877F;
+      --border: rgba(255,255,255,0.12); --header-bg: rgba(20,20,18,0.92); --ok: #81C784;
+    }
+    h1 em { background: none !important; color: var(--accent) !important; }
+    img[alt*="Certified"] { background: #FFFBF0; border-radius: 50%; }
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
   * { box-sizing: border-box; }
-  a { color: #141414; text-decoration: none; }
-  a:hover { color: #555555; }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--hover); }
 </style>
 </helmet>
 
-<div style="background: #FFFBF0; color: #1A1A1A; font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.65; min-height: 100vh;">
+<div style="background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.65; min-height: 100vh;">
 
-  <header style="padding: 20px 24px; border-bottom: 1px solid rgba(26,26,26,0.10);">
+  <header style="padding: 20px 24px; border-bottom: 1px solid var(--border);">
     <div style="max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
-      <a href="/" aria-label="thehivee home"><img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block;" /></a>
-      <a href="/" style="font-size: 0.9rem; font-weight: 600; color: #141414; white-space: nowrap;" style-hover="color: #555555;">← Back to home</a>
+      <a href="/" aria-label="thehivee home"><picture><source srcset="assets/logo.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block;" /></picture></a>
+      <a href="/" style="font-size: 0.9rem; font-weight: 600; color: var(--ink); white-space: nowrap;" style-hover="color: var(--hover);">← Back to home</a>
     </div>
   </header>
 
   <div style="max-width: 760px; margin: 0 auto; padding: 64px 24px 80px;">
     <h1 style="font-family: 'Sora', sans-serif; font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 8px;">Privacy Policy</h1>
-    <p style="color: #4A4A42; font-size: 0.88rem; margin: 0 0 40px;">Last updated: August 2026</p>
+    <p style="color: var(--muted); font-size: 0.88rem; margin: 0 0 40px;">Last updated: August 2026</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">1. Who We Are</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">thehivee is a UK-based digital marketing agency providing Google Ads management and website design services to HVAC businesses in the United States. If you have any questions about this policy, you can reach us at <a href="mailto:enquiry@thehivee.co" style="color: #141414;">enquiry@thehivee.co</a>.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">1. Who We Are</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">thehivee is a UK-based digital marketing agency providing Google Ads management and website design services to HVAC businesses in the United States. If you have any questions about this policy, you can reach us at <a href="mailto:enquiry@thehivee.co" style="color: var(--ink);">enquiry@thehivee.co</a>.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">2. Information We Collect</h2>
-    <ul style="padding-left: 20px; margin: 0 0 14px; color: #4A4A42; font-size: 0.96rem;">
-      <li style="margin-bottom: 6px;"><strong style="color: #1A1A1A;">Contact and quote form submissions:</strong> name, business name, phone number, email address, city, and service details you provide.</li>
-      <li style="margin-bottom: 6px;"><strong style="color: #1A1A1A;">Automatically collected data:</strong> IP address, browser type, device information, and pages visited, via standard web analytics.</li>
-      <li style="margin-bottom: 6px;"><strong style="color: #1A1A1A;">Direct communications:</strong> any information you share with us by email or phone.</li>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">2. Information We Collect</h2>
+    <ul style="padding-left: 20px; margin: 0 0 14px; color: var(--muted); font-size: 0.96rem;">
+      <li style="margin-bottom: 6px;"><strong style="color: var(--text);">Contact and quote form submissions:</strong> name, business name, phone number, email address, city, and service details you provide.</li>
+      <li style="margin-bottom: 6px;"><strong style="color: var(--text);">Automatically collected data:</strong> IP address, browser type, device information, and pages visited, via standard web analytics.</li>
+      <li style="margin-bottom: 6px;"><strong style="color: var(--text);">Direct communications:</strong> any information you share with us by email or phone.</li>
     </ul>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">3. How We Use Your Information</h2>
-    <ul style="padding-left: 20px; margin: 0 0 14px; color: #4A4A42; font-size: 0.96rem;">
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">3. How We Use Your Information</h2>
+    <ul style="padding-left: 20px; margin: 0 0 14px; color: var(--muted); font-size: 0.96rem;">
       <li style="margin-bottom: 6px;">To respond to inquiries and provide requested services.</li>
       <li style="margin-bottom: 6px;">To manage and improve Google Ads campaigns and website services for clients.</li>
       <li style="margin-bottom: 6px;">To communicate updates about ongoing work.</li>
       <li style="margin-bottom: 6px;">To improve this website's performance and content.</li>
     </ul>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">4. Legal Basis for Processing</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Where applicable, we process personal data on the basis of your consent (for example, submitting a contact form) or our legitimate interest in responding to business inquiries.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">4. Legal Basis for Processing</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Where applicable, we process personal data on the basis of your consent (for example, submitting a contact form) or our legitimate interest in responding to business inquiries.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">5. Sharing Your Information</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">We do not sell your personal information. We may share necessary information with:</p>
-    <ul style="padding-left: 20px; margin: 0 0 14px; color: #4A4A42; font-size: 0.96rem;">
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">5. Sharing Your Information</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">We do not sell your personal information. We may share necessary information with:</p>
+    <ul style="padding-left: 20px; margin: 0 0 14px; color: var(--muted); font-size: 0.96rem;">
       <li style="margin-bottom: 6px;">Google Ads and Google Analytics, for campaign management and site analytics.</li>
       <li style="margin-bottom: 6px;">Call tracking providers (such as CallRail or WhatConverts), for tracking campaign performance.</li>
       <li style="margin-bottom: 6px;">Hosting and email service providers, to operate this website and respond to inquiries.</li>
     </ul>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">We do not share your information with third parties for their own marketing purposes.</p>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">We do not share your information with third parties for their own marketing purposes.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">6. Cookies</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">This website may use cookies and similar technologies for analytics and to improve your browsing experience. You can disable cookies through your browser settings, though some site features may not function as intended.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">6. Cookies</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">This website may use cookies and similar technologies for analytics and to improve your browsing experience. You can disable cookies through your browser settings, though some site features may not function as intended.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">7. Data Retention</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">We retain personal information only as long as necessary to fulfil the purposes described in this policy, or as required by law.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">7. Data Retention</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">We retain personal information only as long as necessary to fulfil the purposes described in this policy, or as required by law.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">8. Your Rights</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Depending on your location, you may have rights to access, correct, or request deletion of your personal information. To exercise these rights, contact us at <a href="mailto:enquiry@thehivee.co" style="color: #141414;">enquiry@thehivee.co</a>.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">8. Your Rights</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Depending on your location, you may have rights to access, correct, or request deletion of your personal information. To exercise these rights, contact us at <a href="mailto:enquiry@thehivee.co" style="color: var(--ink);">enquiry@thehivee.co</a>.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">9. International Data Transfers</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">As a UK-based business serving clients in the United States, information you provide may be processed in the UK, the US, or other locations where our service providers operate.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">9. International Data Transfers</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">As a UK-based business serving clients in the United States, information you provide may be processed in the UK, the US, or other locations where our service providers operate.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">10. Changes to This Policy</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">We may update this Privacy Policy from time to time. Changes will be posted on this page with a new effective date.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">10. Changes to This Policy</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">We may update this Privacy Policy from time to time. Changes will be posted on this page with a new effective date.</p>
 
-    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: #141414; margin: 36px 0 12px;">11. Contact Us</h2>
-    <p style="color: #4A4A42; font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Questions about this policy can be directed to <a href="mailto:enquiry@thehivee.co" style="color: #141414;">enquiry@thehivee.co</a>.</p>
+    <h2 style="font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--ink); margin: 36px 0 12px;">11. Contact Us</h2>
+    <p style="color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; text-wrap: pretty;">Questions about this policy can be directed to <a href="mailto:enquiry@thehivee.co" style="color: var(--ink);">enquiry@thehivee.co</a>.</p>
   </div>
 
-  <footer style="padding: 36px 24px; text-align: center; font-size: 0.85rem; color: #4A4A42; border-top: 1px solid rgba(26,26,26,0.10); display: flex; flex-direction: column; align-items: center; gap: 6px;">
-    <img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block; margin-bottom: 4px;" />
-    <p style="font-weight: 600; color: #141414; margin: 0;"><a href="mailto:enquiry@thehivee.co" style="color: #141414;">enquiry@thehivee.co</a></p>
+  <footer style="padding: 36px 24px; text-align: center; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px;">
+    <picture><source srcset="assets/logo.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-light.svg" alt="thehivee" style="height: 78px; width: 150px; display: block; margin-bottom: 4px;" /></picture>
+    <p style="font-weight: 600; color: var(--ink); margin: 0;"><a href="mailto:enquiry@thehivee.co" style="color: var(--ink);">enquiry@thehivee.co</a></p>
     <p style="margin: 0;">© 2026 by thehivee</p>
     <a href="https://skillshop.credential.net/933c09ab-fd1d-4186-91a7-127a1792485e#acc.QESauNRU" target="_blank" rel="noopener noreferrer" aria-label="View Google Ads Search certification" style="display: inline-block; margin-top: 10px; transition: transform 0.15s ease;" style-hover="transform: scale(1.05);">
       <img src="assets/google-ads-certified.png" alt="Google Ads Search Certified badge" style="height: 78px; width: auto; display: block;" />
     </a>
     <div style="display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 8px; font-size: 0.82rem;">
-      <a href="/privacy-policy" style="color: #4A4A42;" style-hover="color: #141414;">Privacy Policy</a>
-      <a href="/terms-and-conditions" style="color: #4A4A42;" style-hover="color: #141414;">Terms &amp; Conditions</a>
-      <a href="/refund-policy" style="color: #4A4A42;" style-hover="color: #141414;">Refund Policy</a>
+      <a href="/privacy-policy" style="color: var(--muted);" style-hover="color: var(--ink);">Privacy Policy</a>
+      <a href="/terms-and-conditions" style="color: var(--muted);" style-hover="color: var(--ink);">Terms &amp; Conditions</a>
+      <a href="/refund-policy" style="color: var(--muted);" style-hover="color: var(--ink);">Refund Policy</a>
     </div>
   </footer>
 </div>
@@ -104,7 +121,7 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   /* scroll progress bar */
-  #hv-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #FFDE59, #E0A800); z-index: 100; pointer-events: none; }
+  #hv-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), #E0A800); z-index: 100; pointer-events: none; }
 
   /* header reacts to scroll */
   header { transition: box-shadow .3s ease, background .3s ease; }
@@ -122,11 +139,11 @@
 
   /* form fields */
   input { transition: border-color .2s ease, box-shadow .2s ease; }
-  input:focus { outline: none; border-color: #F2C230 !important; box-shadow: 0 0 0 4px rgba(255,222,89,.28); }
+  input:focus { outline: none; border-color: var(--accent-line) !important; box-shadow: 0 0 0 4px rgba(255,222,89,.28); }
 
   /* cards: soft lift shadow on hover */
   [data-hv-card] { transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease; will-change: transform; }
-  [data-hv-card]:hover { box-shadow: 0 18px 40px rgba(26,26,26,.10); }
+  [data-hv-card]:hover { box-shadow: 0 18px 40px var(--border); }
 
   /* animations only once JS is confirmed running, so content never hides if it fails */
   .hv-js .hv-reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--hv-d, 0ms); }
