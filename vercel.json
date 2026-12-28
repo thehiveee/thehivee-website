@@ -1,1 +1,15 @@
-{ "cleanUrls": true }
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "GB" }],
+      "missing": [
+        { "type": "cookie", "key": "region", "value": "us" },
+        { "type": "query", "key": "region", "value": "us" }
+      ],
+      "destination": "/uk",
+      "permanent": false
+    }
+  ]
+}
