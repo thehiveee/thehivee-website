@@ -85,9 +85,6 @@ def service_page(hub, s):
     notes = pricing.index('    <p style="text-align: center; font-size: 0.85rem;')
     more_info = 'See how the 15% works, what counts towards the 5, and who pays for the ads'
     pricing = pricing[:notes]
-    if s.get('flat_fee'):  # no percentage of sales for this service
-        pricing = swap(pricing, 'Or 15% in any month I bring you £7,000 or more in sales. Starts', 'A flat fee, with no percentage on top. Starts')
-        more_info = 'See what counts towards the 5 and who pays for the ads'
     pricing += f'    <p style="text-align: center; font-size: 0.95rem; margin: 24px auto 0;"><a href="/uk#pricing" style="color: var(--ink); text-decoration: underline;">{more_info}</a></p>\n  </section>\n'
 
     contact = section(hub, 'Contact')
