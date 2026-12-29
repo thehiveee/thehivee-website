@@ -41,8 +41,8 @@ CARD_HOVER = 'style-hover="transform: scale(1.04); border-color: var(--accent-li
 def cards(items):
     out = '    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto;">\n'
     for s in items:
-        out += (f'      <a href="/uk/{s["slug"]}" style="display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 30px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" {CARD_HOVER}>\n'
-                f'        <h3 style="font-family: \'Sora\', sans-serif; font-size: 1.25rem; margin: 0 0 8px; color: var(--ink);">{esc(s["name"])} <span aria-hidden="true">&rarr;</span></h3>\n'
+        out += (f'      <a href="/uk/{s["slug"]}" style="display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" {CARD_HOVER}>\n'
+                f'        <h3 style="font-family: \'Sora\', sans-serif; font-size: 1.15rem; margin: 0 0 8px; color: var(--ink);">{esc(s["name"])} <span aria-hidden="true">&rarr;</span></h3>\n'
                 f'        <p style="font-size: 0.92rem; color: var(--muted); margin: 0;">{esc(s["card"])}</p>\n'
                 '      </a>\n')
     return out + '    </div>\n'
@@ -83,7 +83,12 @@ def service_page(hub, s):
 
     pricing = section(hub, 'Pricing')
     notes = pricing.index('    <p style="text-align: center; font-size: 0.85rem;')
-    pricing = (pricing[:notes] + '    <p style="text-align: center; font-size: 0.95rem; margin: 24px auto 0;"><a href="/uk#pricing" style="color: var(--ink); text-decoration: underline;">See how the 15% works, what counts towards the 5, and who pays for the ads</a></p>\n  </section>\n')
+    more_info = 'See how the 15% works, what counts towards the 5, and who pays for the ads'
+    pricing = pricing[:notes]
+    if s.get('flat_fee'):  # no percentage of sales for this service
+        pricing = swap(pricing, 'Or 15% of the sales I bring you, whichever is higher. Starts', 'A flat fee, with no percentage on top. Starts')
+        more_info = 'See what counts towards the 5 and who pays for the ads'
+    pricing += f'    <p style="text-align: center; font-size: 0.95rem; margin: 24px auto 0;"><a href="/uk#pricing" style="color: var(--ink); text-decoration: underline;">{more_info}</a></p>\n  </section>\n'
 
     contact = section(hub, 'Contact')
     contact = swap(contact, 'value="New UK enquiry from thehivee.co/uk"', f'value="New UK {html.escape(s["name"])} enquiry from thehivee.co/uk/{s["slug"]}"')

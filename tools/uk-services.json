@@ -15,14 +15,36 @@
     ],
     "search_title": "The Roof Searches Worth Paying For",
     "search_intro": "Every click costs you money, so the block list matters as much as the first one. I'd build both around the roofs you want.",
-    "chase": ["emergency roof repair near me", "roof leaking in heavy rain", "flat roof replacement cost", "new roof quote"],
-    "block": ["roofing jobs", "how to replace a roof tile", "roof box hire", "roofing supplies"],
+    "chase": [
+      "emergency roof repair near me",
+      "roof leaking in heavy rain",
+      "flat roof replacement cost",
+      "new roof quote"
+    ],
+    "block": [
+      "roofing jobs",
+      "how to replace a roof tile",
+      "roof box hire",
+      "roofing supplies"
+    ],
     "site_title": "What Your Roofing Website Shows Them",
     "site": [
-      ["Your number, first", "Big, at the top, and one tap to ring from a phone."],
-      ["Roofs you've finished", "Your own photos, with the town on each one."],
-      ["Your guarantee", "How many years, in plain sight, before they have to ask."],
-      ["Proof you're covered", "Your insurance and any trade memberships you hold."]
+      [
+        "Your number, first",
+        "Big, at the top, and one tap to ring from a phone."
+      ],
+      [
+        "Roofs you've finished",
+        "Your own photos, with the town on each one."
+      ],
+      [
+        "Your guarantee",
+        "How many years, in plain sight, before they have to ask."
+      ],
+      [
+        "Proof you're covered",
+        "Your insurance and any trade memberships you hold."
+      ]
     ]
   },
   {
@@ -41,14 +63,36 @@
     ],
     "search_title": "Who Wants a Driveway, and Who Wants Gravel",
     "search_intro": "Plenty of driveway searches will never turn into a job. You pay for each click, so I block those before your ads go live and keep adding to the list.",
-    "chase": ["resin driveway cost", "block paving driveways near me", "tarmac driveway quote", "new driveway company"],
-    "block": ["how to lay block paving", "driveway parking to rent", "gravel for sale", "driveway paving jobs"],
+    "chase": [
+      "resin driveway cost",
+      "block paving driveways near me",
+      "tarmac driveway quote",
+      "new driveway company"
+    ],
+    "block": [
+      "how to lay block paving",
+      "driveway parking to rent",
+      "gravel for sale",
+      "driveway paving jobs"
+    ],
     "site_title": "What Your Driveway Website Shows Them",
     "site": [
-      ["Before and after", "Your own drives, sorted by surface, so they find theirs fast."],
-      ["What changes the price", "Size, surface, drainage and digging out the old one."],
-      ["What you take care of", "Drainage, skips and dropped kerbs, if you handle them."],
-      ["A form that saves a trip", "It asks for the postcode and rough size before you drive out."]
+      [
+        "Before and after",
+        "Your own drives, sorted by surface, so they find theirs fast."
+      ],
+      [
+        "What changes the price",
+        "Size, surface, drainage and digging out the old one."
+      ],
+      [
+        "What you take care of",
+        "Drainage, skips and dropped kerbs, if you handle them."
+      ],
+      [
+        "A form that saves a trip",
+        "It asks for the postcode and rough size before you drive out."
+      ]
     ]
   },
   {
@@ -67,14 +111,85 @@
     ],
     "search_title": "Double Glazing, Yes. Windows 11, No.",
     "search_intro": "“Windows” is a messy word on Google. Without a block list you'd be paying for clicks from people with a broken laptop.",
-    "chase": ["double glazing quotes", "new windows cost 3 bed house", "composite front door fitted", "upvc window replacement near me"],
-    "block": ["windows 11 update", "window cleaner", "window fitter jobs", "second hand upvc windows"],
+    "chase": [
+      "double glazing quotes",
+      "new windows cost 3 bed house",
+      "composite front door fitted",
+      "upvc window replacement near me"
+    ],
+    "block": [
+      "windows 11 update",
+      "window cleaner",
+      "window fitter jobs",
+      "second hand upvc windows"
+    ],
     "site_title": "What Your Window Website Shows Them",
     "site": [
-      ["Houses like theirs", "Your own fitted windows and doors, by style and colour."],
-      ["A rough price", "Enough of a guide that they're not scared to ask."],
-      ["Your registration", "FENSA or Certass, if you have it, and your guarantee."],
-      ["A quick quote form", "How many windows, how many doors, and a photo if they have one."]
+      [
+        "Houses like theirs",
+        "Your own fitted windows and doors, by style and colour."
+      ],
+      [
+        "A rough price",
+        "Enough of a guide that they're not scared to ask."
+      ],
+      [
+        "Your registration",
+        "FENSA or Certass, if you have it, and your guarantee."
+      ],
+      [
+        "A quick quote form",
+        "How many windows, how many doors, and a photo if they have one."
+      ]
+    ]
+  },
+  {
+    "slug": "dentists",
+    "name": "Private Dentists",
+    "flat_fee": true,
+    "card": "Implants, clear aligners, whitening and new patients.",
+    "title": "Google Ads & Websites for UK Private Dentists",
+    "description": "Google Ads and a website for UK private dentists. Free setup, and you pay nothing until you've had 5 phone calls or emails.",
+    "headline": "More New Patient Calls.",
+    "sub": "Someone has put off sorting their teeth for years. Tonight they're searching for a private dentist nearby. I put your practice in front of them and build the website they book from.",
+    "problem_label": "How New Patients Come In",
+    "problem_title": "They Want the Price and a Face Before They Ring",
+    "problem": [
+      "Someone looking into implants or aligners wants to know who'd be treating them and what it costs. If your website makes them ring to find out, some of them never will.",
+      "So each treatment gets its own ad and its own page. Someone searching for implants sees implants, your prices, and the dentist who does them. You tell me which treatments you have room for, and I leave out the rest."
+    ],
+    "search_title": "Pay for Implant Searches. Skip the NHS Ones.",
+    "search_intro": "Lots of people searching for a dentist want an NHS place. If you're fully private, those clicks cost you money and waste their time, so I block them.",
+    "chase": [
+      "private dentist near me",
+      "dental implants cost",
+      "clear aligners consultation",
+      "emergency private dentist"
+    ],
+    "block": [
+      "nhs dentist taking patients",
+      "dental nurse jobs",
+      "free dental treatment",
+      "how to whiten teeth at home"
+    ],
+    "site_title": "What Your Practice Website Shows Them",
+    "site": [
+      [
+        "Who'll treat them",
+        "Each dentist's name, qualifications and GDC number."
+      ],
+      [
+        "Clear prices",
+        "Treatment by treatment, so nobody has to ring just to ask."
+      ],
+      [
+        "What the GDC asks for",
+        "Your complaints process, a link to the GDC, and the date the site was last updated."
+      ],
+      [
+        "Claims you can stand behind",
+        "No promised results and no Botox adverts, because UK rules don't allow either."
+      ]
     ]
   }
 ]
