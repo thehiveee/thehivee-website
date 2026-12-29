@@ -83,7 +83,7 @@ def service_page(hub, s):
 
     pricing = section(hub, 'Pricing')
     notes = pricing.index('    <p style="text-align: center; font-size: 0.85rem;')
-    pricing = (pricing[:notes] + '    <p style="text-align: center; font-size: 0.95rem; margin: 24px auto 0;"><a href="/uk#pricing" style="color: var(--ink); text-decoration: underline;">See what counts towards the 5 and how ad spend works</a></p>\n  </section>\n')
+    pricing = (pricing[:notes] + '    <p style="text-align: center; font-size: 0.95rem; margin: 24px auto 0;"><a href="/uk#pricing" style="color: var(--ink); text-decoration: underline;">See how the 15% works, what counts towards the 5, and who pays for the ads</a></p>\n  </section>\n')
 
     contact = section(hub, 'Contact')
     contact = swap(contact, 'value="New UK enquiry from thehivee.co/uk"', f'value="New UK {html.escape(s["name"])} enquiry from thehivee.co/uk/{s["slug"]}"')
