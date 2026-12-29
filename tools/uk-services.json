@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "roofing",
+    "name": "Roofing",
+    "card": "Leaks, repairs, flat roofs and full replacements.",
+    "title": "Google Ads & Websites for UK Roofers",
+    "description": "Google Ads and a website for UK roofers. Free setup, and you pay nothing until you've had 5 phone calls or emails.",
+    "headline": "More Roofing Calls.",
+    "sub": "Someone's bedroom ceiling is dripping and they're searching for a roofer right now. I put your ad in front of them and build the website they ring you from.",
+    "problem_label": "How Roofing Jobs Come In",
+    "problem_title": "A Leak Won't Wait for You to Ring Back",
+    "problem": [
+      "When water's coming through the ceiling, nobody reads ten websites. They ring a number near the top of Google. If it doesn't pick up, they ring the next one.",
+      "So your ads run in the towns you cover, at the hours you can answer the phone. Emergency repairs get their own ad. If you'd rather only do full roofs, I leave the emergency searches out."
+    ],
+    "search_title": "The Roof Searches Worth Paying For",
+    "search_intro": "Every click costs you money, so the block list matters as much as the first one. I'd build both around the roofs you want.",
+    "chase": ["emergency roof repair near me", "roof leaking in heavy rain", "flat roof replacement cost", "new roof quote"],
+    "block": ["roofing jobs", "how to replace a roof tile", "roof box hire", "roofing supplies"],
+    "site_title": "What Your Roofing Website Shows Them",
+    "site": [
+      ["Your number, first", "Big, at the top, and one tap to ring from a phone."],
+      ["Roofs you've finished", "Your own photos, with the town on each one."],
+      ["Your guarantee", "How many years, in plain sight, before they have to ask."],
+      ["Proof you're covered", "Your insurance and any trade memberships you hold."]
+    ]
+  },
+  {
+    "slug": "driveways",
+    "name": "Driveways",
+    "card": "Resin, block paving, tarmac and patios.",
+    "title": "Google Ads & Websites for UK Driveway Companies",
+    "description": "Google Ads and a website for UK driveway companies. Free setup, and you pay nothing until you've had 5 phone calls or emails.",
+    "headline": "More Driveway Enquiries.",
+    "sub": "A new driveway is a big spend, so homeowners look at photos and collect a few quotes. I get your company onto that list.",
+    "problem_label": "How Driveway Jobs Come In",
+    "problem_title": "They're Asking Three Companies to Quote. Be One of Them.",
+    "problem": [
+      "Nobody needs a driveway by tonight. They look at pictures, weigh up resin against block paving, and pick a few companies to come and measure up. A website with two old photos doesn't make the cut.",
+      "So I split your ads by surface. Someone searching for resin sees an ad about resin, lands on photos of your resin drives, and sends you their details from the same page."
+    ],
+    "search_title": "Who Wants a Driveway, and Who Wants Gravel",
+    "search_intro": "Plenty of driveway searches will never turn into a job. You pay for each click, so I block those before your ads go live and keep adding to the list.",
+    "chase": ["resin driveway cost", "block paving driveways near me", "tarmac driveway quote", "new driveway company"],
+    "block": ["how to lay block paving", "driveway parking to rent", "gravel for sale", "driveway paving jobs"],
+    "site_title": "What Your Driveway Website Shows Them",
+    "site": [
+      ["Before and after", "Your own drives, sorted by surface, so they find theirs fast."],
+      ["What changes the price", "Size, surface, drainage and digging out the old one."],
+      ["What you take care of", "Drainage, skips and dropped kerbs, if you handle them."],
+      ["A form that saves a trip", "It asks for the postcode and rough size before you drive out."]
+    ]
+  },
+  {
+    "slug": "windows",
+    "name": "Windows & Doors",
+    "card": "Double glazing, composite doors and repairs.",
+    "title": "Google Ads & Websites for UK Window Companies",
+    "description": "Google Ads and a website for UK window and door companies. Free setup, and you pay nothing until you've had 5 phone calls or emails.",
+    "headline": "More Window & Door Enquiries.",
+    "sub": "The big national names advertise to every homeowner who wants new windows. I put your local company up there with them.",
+    "problem_label": "How Window Jobs Come In",
+    "problem_title": "They're Dreading the Three-Hour Sales Visit",
+    "problem": [
+      "People put off new windows because they picture a salesman at the kitchen table who won't leave. If you measure up, give a clear price and go home, your ad and your website should say so in the first line.",
+      "I also split your ads by job: a whole house, one window, a front door. You tell me which are worth the trip, and I drop the rest."
+    ],
+    "search_title": "Double Glazing, Yes. Windows 11, No.",
+    "search_intro": "“Windows” is a messy word on Google. Without a block list you'd be paying for clicks from people with a broken laptop.",
+    "chase": ["double glazing quotes", "new windows cost 3 bed house", "composite front door fitted", "upvc window replacement near me"],
+    "block": ["windows 11 update", "window cleaner", "window fitter jobs", "second hand upvc windows"],
+    "site_title": "What Your Window Website Shows Them",
+    "site": [
+      ["Houses like theirs", "Your own fitted windows and doors, by style and colour."],
+      ["A rough price", "Enough of a guide that they're not scared to ask."],
+      ["Your registration", "FENSA or Certass, if you have it, and your guarantee."],
+      ["A quick quote form", "How many windows, how many doors, and a photo if they have one."]
+    ]
+  }
+]
